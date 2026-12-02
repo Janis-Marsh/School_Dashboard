@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <h1>School Dashboard</h1> 
+</header>
+
+<main> 
+    <div class="meta">
+        <span class="badge">Route: <%= mode %></span>
+        <span class="badge">Loaded in: <%= loadMs %> ms</span>
+    </div>
+
+    <div class="panels">
+        <div class="panel">
+            <h2>Announcements</h2>
+            <% if (announcements.ok) { %>
+                <ul>
+                    <% announcements.data.forEach(announcement => { %>
+                        <li><%= announcement %></li>
+                    <% }) %>
+                </ul>
+            <% } else { %>
+                <p class="unavailable">No announcements available.</p>
+            <% } %>
+        </div>
+
+        <div class="panel">
+            <h2>Lunch Menu</h2>
+            <% if (lunch.ok) { %>
+                <ul>
+                    <% lunch.data.forEach(item => { %>
+                        <li><%= item %></li>
+                    <% }) %>
+                </ul>
+            <% } else { %>
+                <p class="unavailable">No lunch menu available.</p>
+            <% } %>
+        </div>
+
+        <div class="panel critical">
+            <h2>Bell Schedule</h2>
+            <ul>
+                <% bells.forEach(bell => { %>
+                    <li><%= bell %></li>
+                <% }) %>
+            </ul>
+        </div>
+    </div>
+</main>
+</body>
+</html>

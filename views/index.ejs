@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>School Dashboard</h1>
+  </header>
+
+  <main>
+    <p>Same three panels, two ways of loading them. Open each one and compare the load time shown on the page.</p>
+
+    <div class="panels">
+      <section class="panel">
+        <h2>Sequential</h2>
+        <p>Waits for each data source one at a time.</p>
+        <a class="btn" href="/sequential">Open /sequential</a>
+      </section>
+
+      <section class="panel">
+        <h2>Parallel</h2>
+        <p>Starts all three at once and waits for the slowest.</p>
+        <a class="btn" href="/parallel">Open /parallel</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
